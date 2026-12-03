@@ -1,3 +1,4 @@
+
 "use client";
 
 import Link from "next/link";
@@ -7,22 +8,10 @@ import { Button } from "@sheddy/ui";
 import { FIXED_PRICE_SERVICES } from "./work-with-me.constants";
 import { PRICING_CONFIG, type PriceValue } from "./work-with-me.config";
 
-function formatPrice(value: PriceValue) {
-  if (value.usd === null && value.ngn === null) {
-    return "Contact for Pricing";
-  }
+function formatCurrency(value: number, currency: "NGN" | "USD") {
+  const formatted = value.toLocaleString("en-US");
 
-  const parts: string[] = [];
-
-  if (value.ngn !== null) {
-    parts.push(`₦${value.ngn.toLocaleString()}+`);
-  }
-
-  if (value.usd !== null) {
-    parts.push(`$${value.usd.toLocaleString()}+`);
-  }
-
-  return parts.join(" / ");
+  return currency === "NGN" ? `₦${formatted}+` : `$${formatted}+`;
 }
 
 function ProductVisual() {
@@ -31,13 +20,11 @@ function ProductVisual() {
       <div className="absolute left-8 top-7 h-16 w-28 rounded-lg border border-primary/20 bg-background/80 shadow-sm" />
       <div className="absolute left-12 top-11 h-2 w-12 rounded-full bg-primary/20" />
       <div className="absolute left-12 top-17 h-2 w-20 rounded-full bg-border" />
-
       <div className="absolute right-8 top-5 h-24 w-24 rounded-xl border border-primary/20 bg-surface/80 shadow-sm">
         <div className="absolute left-4 top-4 h-8 w-8 rounded-lg bg-primary/10" />
         <div className="absolute bottom-4 left-4 h-2 w-12 rounded-full bg-border" />
         <div className="absolute bottom-8 left-4 h-2 w-8 rounded-full bg-primary/20" />
       </div>
-
       <div className="absolute bottom-4 left-7 flex items-center gap-2">
         <span className="h-2 w-2 rounded-full bg-primary" />
         <span className="h-px w-14 bg-primary/20" />
@@ -56,14 +43,12 @@ function WebVisual() {
           <span className="h-1.5 w-1.5 rounded-full bg-border" />
           <span className="h-1.5 w-1.5 rounded-full bg-border" />
         </div>
-
         <div className="grid grid-cols-[1fr_0.7fr] gap-3 p-4">
           <div>
             <div className="h-2 w-20 rounded-full bg-primary/20" />
             <div className="mt-2 h-2 w-28 rounded-full bg-border" />
             <div className="mt-5 h-8 w-20 rounded-md bg-primary/10" />
           </div>
-
           <div className="rounded-md border border-border bg-surface/60" />
         </div>
       </div>
@@ -79,13 +64,8 @@ function SearchVisual() {
         <span className="h-2 w-24 rounded-full bg-border" />
         <span className="ml-auto h-2 w-8 rounded-full bg-primary/20" />
       </div>
-
       <div className="absolute bottom-6 left-9 h-14 w-28">
-        <svg
-          viewBox="0 0 120 60"
-          className="h-full w-full"
-          aria-hidden="true"
-        >
+        <svg viewBox="0 0 120 60" className="h-full w-full" aria-hidden="true">
           <path
             d="M5 52 L28 42 L47 45 L68 25 L88 30 L115 7"
             fill="none"
@@ -96,7 +76,6 @@ function SearchVisual() {
           <circle cx="115" cy="7" r="4" className="fill-primary" />
         </svg>
       </div>
-
       <div className="absolute bottom-7 right-8 flex gap-1.5">
         <span className="h-5 w-2 rounded-full bg-primary/20" />
         <span className="h-8 w-2 rounded-full bg-primary/35" />
@@ -115,7 +94,6 @@ function BrandVisual() {
         <div className="absolute bottom-5 left-4 h-2 w-12 rounded-full bg-primary/20" />
         <div className="absolute bottom-9 left-4 h-2 w-16 rounded-full bg-border" />
       </div>
-
       <div className="absolute right-7 top-7 w-28">
         <div className="h-2 w-20 rounded-full bg-primary/25" />
         <div className="mt-3 h-2 w-28 rounded-full bg-border" />
@@ -132,13 +110,11 @@ function LandingVisual() {
       <div className="absolute left-8 right-8 top-6 rounded-lg border border-border bg-background p-4 shadow-sm">
         <div className="h-2 w-16 rounded-full bg-primary/25" />
         <div className="mt-3 h-2 w-32 rounded-full bg-border" />
-
         <div className="mt-5 flex items-center gap-3">
           <div className="h-8 w-20 rounded-md bg-primary/10" />
           <div className="h-8 w-16 rounded-md border border-border" />
         </div>
       </div>
-
       <div className="absolute bottom-4 right-10 flex items-center gap-2">
         <span className="h-2 w-2 rounded-full bg-primary" />
         <span className="h-px w-10 bg-primary/25" />
@@ -165,27 +141,59 @@ function ServiceVisual({ serviceKey }: { serviceKey: string }) {
   }
 }
 
+function ServicePricing({ value }: { value: PriceValue }) {
+  if (value.ngn === null && value.usd === null) {
+    return (
+      <div className="rounded-xl border border-border bg-surface/70 p-4">
+        <p className="text-xs font-medium uppercase tracking-[0.14em] text-text-secondary">
+          Investment
+        </p>
+        <p className="mt-2 font-display text-xl font-semibold text-text-primary">
+          Contact for Pricing
+        </p>
+      </div>
+    );
+  }
+
+  return (
+    <div className="rounded-xl border border-primary/15 bg-primary/[0.035] p-4">
+      <p className="font-body text-[10px] font-semibold uppercase tracking-[0.15em] text-text-secondary">
+        Starting investment
+      </p>
+
+      {value.ngn !== null && (
+        <p className="mt-2 font-display text-2xl font-bold tracking-tight text-text-primary">
+          {formatCurrency(value.ngn, "NGN")}
+        </p>
+      )}
+
+      {value.usd !== null && (
+        <p className="mt-1 font-body text-sm font-medium text-text-secondary">
+          {formatCurrency(value.usd, "USD")} <span className="text-xs font-normal">USD</span>
+        </p>
+      )}
+
+      <p className="mt-3 border-t border-primary/10 pt-3 font-body text-xs leading-5 text-text-secondary">
+        Final pricing depends on scope and project requirements.
+      </p>
+    </div>
+  );
+}
+
 export function FixedPriceServices() {
   const scrollRef = useRef<HTMLDivElement>(null);
   const [activeIndex, setActiveIndex] = useState(0);
 
   const updateActiveIndex = () => {
     const container = scrollRef.current;
-
-    if (!container) {
-      return;
-    }
+    if (!container) return;
 
     const cards = Array.from(
       container.querySelectorAll<HTMLElement>("[data-service-card]")
     );
-
-    if (!cards.length) {
-      return;
-    }
+    if (!cards.length) return;
 
     const containerLeft = container.getBoundingClientRect().left;
-
     let closestIndex = 0;
     let closestDistance = Number.POSITIVE_INFINITY;
 
@@ -193,7 +201,6 @@ export function FixedPriceServices() {
       const distance = Math.abs(
         card.getBoundingClientRect().left - containerLeft
       );
-
       if (distance < closestDistance) {
         closestDistance = distance;
         closestIndex = index;
@@ -205,15 +212,11 @@ export function FixedPriceServices() {
 
   useEffect(() => {
     const container = scrollRef.current;
-
-    if (!container) {
-      return;
-    }
+    if (!container) return;
 
     container.addEventListener("scroll", updateActiveIndex, {
       passive: true,
     });
-
     window.addEventListener("resize", updateActiveIndex);
 
     return () => {
@@ -224,10 +227,7 @@ export function FixedPriceServices() {
 
   const scrollToCard = (direction: "previous" | "next") => {
     const container = scrollRef.current;
-
-    if (!container) {
-      return;
-    }
+    if (!container) return;
 
     const cards = Array.from(
       container.querySelectorAll<HTMLElement>("[data-service-card]")
@@ -332,20 +332,18 @@ export function FixedPriceServices() {
                 </div>
               )}
 
-              <div className="flex min-h-[450px] flex-col">
+              <div className="flex min-h-[510px] flex-col">
                 <div className="mb-6 flex items-center justify-between pr-32">
                   <span className="font-body text-xs font-medium tabular-nums tracking-[0.14em] text-text-secondary">
                     {String(index + 1).padStart(2, "0")}
                   </span>
 
                   <span className="font-body text-[10px] font-medium uppercase tracking-[0.14em] text-text-secondary">
-                    {isPrimary ? "Build" : index === 2 ? "Grow" : "Build"}
+                    {index === 2 ? "Grow" : "Build"}
                   </span>
                 </div>
 
-                <motion.div
-                  className="transition-transform duration-500 group-hover:scale-[1.015]"
-                >
+                <motion.div className="transition-transform duration-500 group-hover:scale-[1.015]">
                   <ServiceVisual serviceKey={service.key} />
                 </motion.div>
 
@@ -359,17 +357,11 @@ export function FixedPriceServices() {
                   </p>
                 </div>
 
-                <div className="mt-auto pt-8">
-                  <p className="font-body text-[10px] font-medium uppercase tracking-[0.14em] text-text-secondary">
-                    Starting from
-                  </p>
+                <div className="mt-auto pt-7">
+                  <ServicePricing value={PRICING_CONFIG[service.key]} />
 
-                  <p className="mt-1 font-display text-lg font-semibold text-primary">
-                    {formatPrice(PRICING_CONFIG[service.key])}
-                  </p>
-
-                  <Button asChild size="sm" className="mt-5">
-                    <Link href="/contact">Get Started →</Link>
+                  <Button asChild size="sm" className="mt-4 w-full">
+                    <Link href="/contact">Discuss Your Project →</Link>
                   </Button>
                 </div>
               </div>
@@ -385,9 +377,7 @@ export function FixedPriceServices() {
               key={service.key}
               className={[
                 "h-1 rounded-full transition-all duration-300",
-                index === activeIndex
-                  ? "w-6 bg-primary"
-                  : "w-2 bg-border",
+                index === activeIndex ? "w-6 bg-primary" : "w-2 bg-border",
               ].join(" ")}
             />
           ))}
@@ -404,8 +394,8 @@ export function FixedPriceServices() {
 
       <div className="mx-auto mt-5 max-w-6xl px-6">
         <p className="font-body text-xs leading-5 text-text-secondary">
-          Final pricing depends on scope, complexity, features, timeline, and
-          project requirements.
+          Starting prices are indicative. Final pricing depends on scope,
+          complexity, features, timeline, and project requirements.
         </p>
       </div>
     </section>

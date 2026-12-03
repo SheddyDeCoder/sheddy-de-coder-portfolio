@@ -1,3 +1,4 @@
+
 "use client";
 
 import Image from "next/image";
@@ -8,6 +9,7 @@ import { POSITIONING } from "./work-with-me.constants";
 import {
   CURRENT_AVAILABILITY,
   AVAILABILITY_LABELS,
+  BOOKING_LINKS,
 } from "./work-with-me.config";
 import { INTERNATIONAL_COLLABORATION } from "@/components/shared/availability";
 
@@ -32,7 +34,7 @@ export function WorkWithMeHero() {
       </div>
 
       <div className="mx-auto grid max-w-6xl items-center gap-12 px-6 py-16 md:grid-cols-[1.05fr_0.95fr] md:gap-16 md:py-24 lg:py-28">
-        {/* Text */}
+        {/* Hero content */}
         <div className="max-w-2xl">
           <motion.span
             initial={{ opacity: 0, y: 8 }}
@@ -78,7 +80,7 @@ export function WorkWithMeHero() {
           >
             <Button asChild>
               <a
-                href="https://calendly.com/sheddydecoder"
+                href={BOOKING_LINKS.scheduler}
                 target="_blank"
                 rel="noopener noreferrer"
               >
@@ -99,7 +101,6 @@ export function WorkWithMeHero() {
           transition={{ duration: 0.7, delay: 0.15, ease: "easeOut" }}
           className="relative mx-auto w-full max-w-[460px]"
         >
-          {/* Decorative orbit/line */}
           <div
             aria-hidden="true"
             className="absolute -inset-5 rounded-[2rem] border border-primary/10"

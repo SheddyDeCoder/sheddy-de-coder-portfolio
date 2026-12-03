@@ -124,7 +124,7 @@ export function BuildGrowSection() {
           </p>
 
           <h2 className="mt-3 font-display text-2xl font-bold text-text-primary md:text-3xl">
-            Build. Grow.
+            Build Solutions. Grow Visibility.
           </h2>
 
           <p className="mt-4 font-body text-base leading-7 text-text-secondary">

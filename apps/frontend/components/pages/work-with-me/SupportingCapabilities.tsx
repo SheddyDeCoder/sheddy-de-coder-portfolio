@@ -1,3 +1,4 @@
+
 "use client";
 
 import { motion } from "framer-motion";
@@ -9,16 +10,17 @@ export function SupportingCapabilities() {
       <div className="flex flex-col gap-8 md:flex-row md:items-start md:justify-between">
         <div className="max-w-xl">
           <p className="font-body text-sm font-semibold uppercase tracking-[0.16em] text-primary">
-            Supporting Capabilities
+            Beyond Core Services
           </p>
 
           <h2 className="mt-3 font-display text-2xl font-bold text-text-primary md:text-3xl">
-            More ways I can contribute.
+            Additional ways I can contribute.
           </h2>
 
           <p className="mt-4 font-body text-base leading-7 text-text-secondary">
-            Capabilities that support the larger work — from shaping products
-            to strengthening brands, systems, and digital experiences.
+            Some projects need more than development or visibility. I also
+            bring complementary skills and technical perspectives to help
+            strengthen products, brands, systems, and digital experiences.
           </p>
         </div>
 
