@@ -8,7 +8,7 @@ body:
 } as const;
 
 export const ABOUT_PORTRAIT = {
-  src: "/images/about/founder-portrait-personal.webp",
+  src: "/images/about/founder-portrait-personal-2.webp",
   alt: "Shedrack Nliam",
 } as const;
 

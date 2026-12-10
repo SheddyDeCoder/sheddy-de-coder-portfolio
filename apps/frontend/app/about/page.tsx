@@ -1,12 +1,14 @@
-import type { Metadata } from "next";
+﻿import type { Metadata } from "next";
 import {
   AboutHero,
   JourneyTimeline,
   LeadershipHighlights,
   ProfessionalExperience,
+  CertificatesAndLearning,
   ValuesAndCapabilities,
   CareerHighlights,
   AboutCTA,
+  FounderProfileSidebar,
 } from "@/components/pages/about";
 
 export const metadata: Metadata = {
@@ -25,14 +27,21 @@ export const metadata: Metadata = {
 
 export default function AboutPage() {
   return (
-    <>
-      <AboutHero />
-      <JourneyTimeline />
-      <LeadershipHighlights />
-      <ProfessionalExperience />
-      <ValuesAndCapabilities />
-      <CareerHighlights />
-      <AboutCTA />
-    </>
+    <main className="mx-auto max-w-7xl px-6 py-12 md:py-16">
+      <div className="grid grid-cols-1 items-start gap-12 md:grid-cols-[minmax(260px,0.85fr)_minmax(0,1.6fr)] md:gap-16 lg:gap-20">
+        <FounderProfileSidebar />
+
+        <div className="min-w-0">
+          <AboutHero />
+          <JourneyTimeline />
+          <LeadershipHighlights />
+          <ProfessionalExperience />
+         <CertificatesAndLearning />
+         <ValuesAndCapabilities />
+         <CareerHighlights />
+         <AboutCTA />
+        </div>
+      </div>
+    </main>
   );
 }

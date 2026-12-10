@@ -13,6 +13,8 @@ import {
   EcosystemPreview,
 } from "@/components/sections/mission";
 
+import { RecommendationInvite } from "@/components/sections/trust-social-proof/RecommendationInvite";
+import { RecommendationSection } from "@/components/sections/trust-social-proof/RecommendationSection";
 import { BuildGrowAutomate } from "@/components/sections/build-grow-automate/BuildGrowAutomate";
 import { FeaturedProjects } from "@/components/sections/featured-projects";
 import { AboutPreview } from "@/components/sections/about-preview";
@@ -73,9 +75,16 @@ export default function HomePage() {
       {/* Collaboration */}
       <WorkWithMePreview />
 
+      {/* Permanent recommendation invitation */}
+      <RecommendationSection />
+
       {/* Connection and final conversion */}
       <SocialConnection />
       <FinalCta />
+
+      {/* Timed recommendation invitation */}
+      <RecommendationInvite />
+      
     </>
   );
 }
