@@ -1,5 +1,6 @@
 "use client";
 
+import Image from "next/image";
 import { motion, useReducedMotion } from "framer-motion";
 import { CERTIFICATES_AND_LEARNING } from "./about.constants";
 
@@ -16,24 +17,24 @@ export function CertificatesAndLearning() {
         className="max-w-2xl"
       >
         <p className="text-sm font-semibold uppercase tracking-[0.18em] text-primary">
-          Certifications & learning
+          Credentials & recognition
         </p>
 
         <h2 className="mt-3 font-display text-3xl font-bold tracking-tight text-text-primary md:text-4xl">
-          Always learning. Always growing.
+          Learning, leadership and milestones.
         </h2>
 
         <p className="mt-4 font-body text-base leading-relaxed text-text-secondary">
-          A collection of certifications and learning experiences
-          that continue to shape my knowledge, professional practice
-          and approach to building meaningful solutions.
+          A collection of professional certifications, educational
+          experiences, leadership recognition, mentorship and speaking
+          engagements that reflect my continuous growth and contribution.
         </p>
       </motion.div>
 
       <div className="mt-10 grid gap-5 sm:grid-cols-2">
-        {CERTIFICATES_AND_LEARNING.map((certificate, index) => (
+        {CERTIFICATES_AND_LEARNING.map((item, index) => (
           <motion.article
-            key={certificate.title}
+            key={item.title}
             initial={
               shouldReduceMotion ? false : { opacity: 0, y: 18 }
             }
@@ -41,60 +42,88 @@ export function CertificatesAndLearning() {
             viewport={{ once: true, amount: 0.15 }}
             transition={{
               duration: 0.45,
-              delay: shouldReduceMotion ? 0 : index * 0.07,
+              delay: shouldReduceMotion ? 0 : index * 0.06,
             }}
             className="group overflow-hidden rounded-2xl border border-border bg-surface/30 transition-colors duration-300 hover:border-primary/40"
           >
-            <div className="relative flex aspect-[4/3] items-center justify-center overflow-hidden border-b border-border bg-surface-secondary">
-              <div className="flex flex-col items-center gap-3 text-center">
-                <div className="flex h-14 w-14 items-center justify-center rounded-2xl border border-border bg-background text-primary transition-transform duration-300 group-hover:-translate-y-1">
-                  <svg
-                    viewBox="0 0 24 24"
-                    fill="none"
-                    className="h-7 w-7"
-                    aria-hidden="true"
-                  >
-                    <path
-                      d="M12 3.5L14.6 8.8L20.5 9.6L16.25 13.7L17.25 19.5L12 16.75L6.75 19.5L7.75 13.7L3.5 9.6L9.4 8.8L12 3.5Z"
-                      stroke="currentColor"
-                      strokeWidth="1.5"
-                      strokeLinecap="round"
-                      strokeLinejoin="round"
-                    />
-                  </svg>
-                </div>
+            {/* IMAGE / FLYER */}
+            <div className="relative aspect-[4/3] overflow-hidden border-b border-border bg-surface-secondary">
+              {item.image ? (
+                <Image
+                  src={item.image}
+                  alt={`${item.title} - ${item.category}`}
+                  fill
+                  sizes="(max-width: 640px) 100vw, 50vw"
+                  className="object-cover transition-transform duration-500 group-hover:scale-[1.03]"
+                />
+              ) : (
+                <div className="flex h-full flex-col items-center justify-center gap-3">
+                  <div className="flex h-14 w-14 items-center justify-center rounded-2xl border border-border bg-background text-primary">
+                    <svg
+                      viewBox="0 0 24 24"
+                      fill="none"
+                      className="h-7 w-7"
+                      aria-hidden="true"
+                    >
+                      <path
+                        d="M12 3.5L14.6 8.8L20.5 9.6L16.25 13.7L17.25 19.5L12 16.75L6.75 19.5L7.75 13.7L3.5 9.6L9.4 8.8L12 3.5Z"
+                        stroke="currentColor"
+                        strokeWidth="1.5"
+                        strokeLinecap="round"
+                        strokeLinejoin="round"
+                      />
+                    </svg>
+                  </div>
 
-                <div>
-                  <p className="text-sm font-semibold text-text-primary">
-                    Certificate preview
-                  </p>
-                  <p className="mt-1 text-xs text-text-secondary">
+                  <p className="text-xs font-medium text-text-secondary">
                     Image will be added
                   </p>
                 </div>
-              </div>
+              )}
 
-              <span className="absolute right-4 top-4 rounded-full border border-border bg-background/90 px-3 py-1 text-[10px] font-semibold uppercase tracking-wider text-text-secondary">
-                Preview pending
+              <span className="absolute left-4 top-4 rounded-full border border-border bg-background/90 px-3 py-1 text-[10px] font-semibold uppercase tracking-wider text-text-secondary">
+                {item.category}
               </span>
             </div>
 
+            {/* DETAILS */}
             <div className="p-5 md:p-6">
-              <p className="text-xs font-semibold uppercase tracking-[0.14em] text-primary">
-                {certificate.category}
-              </p>
-
-              <h3 className="mt-3 font-display text-lg font-bold leading-snug text-text-primary">
-                {certificate.title}
+              <h3 className="font-display text-lg font-bold leading-snug text-text-primary">
+                {item.title}
               </h3>
 
-              <p className="mt-2 text-sm font-medium text-text-secondary">
-                {certificate.issuer}
-              </p>
+              {item.issuer && (
+                <p className="mt-2 text-sm font-medium text-text-secondary">
+                  {item.issuer}
+                </p>
+              )}
 
               <p className="mt-3 text-sm leading-relaxed text-text-secondary">
-                {certificate.description}
+                {item.description}
               </p>
+
+              <div className="mt-5 flex items-center justify-between gap-3 border-t border-border pt-4">
+                {item.date ? (
+                  <span className="text-xs text-text-secondary">
+                    {item.date}
+                  </span>
+                ) : (
+                  <span />
+                )}
+
+                {item.url || item.image ? (
+                  <a
+                    href={item.url || item.image}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-2 text-xs font-semibold text-primary transition-colors hover:text-text-primary"
+                  >
+                    {item.url ? item.linkLabel : "View Image"}
+
+                    <span aria-hidden="true">↗</span>
+                  </a>
+                ) : null}
+              </div>
             </div>
           </motion.article>
         ))}

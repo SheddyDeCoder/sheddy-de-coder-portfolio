@@ -33,10 +33,10 @@ export default function AboutPage() {
 
         <div className="min-w-0">
           <AboutHero />
+          <CertificatesAndLearning />
           <JourneyTimeline />
           <LeadershipHighlights />
           <ProfessionalExperience />
-         <CertificatesAndLearning />
          <ValuesAndCapabilities />
          <CareerHighlights />
          <AboutCTA />

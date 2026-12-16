@@ -13,6 +13,7 @@ import {
   EcosystemPreview,
 } from "@/components/sections/mission";
 
+import { CredentialsPreview } from "@/components/sections/credentials-preview";
 import { RecommendationInvite } from "@/components/sections/trust-social-proof/RecommendationInvite";
 import { RecommendationSection } from "@/components/sections/trust-social-proof/RecommendationSection";
 import { BuildGrowAutomate } from "@/components/sections/build-grow-automate/BuildGrowAutomate";
@@ -65,6 +66,7 @@ export default function HomePage() {
       {/* Proof and credibility */}
       <FeaturedProjects />
       <TrustSocialProof />
+      <CredentialsPreview />
 
       {/* Mission and founder identity */}
       <MissionStatement />

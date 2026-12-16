@@ -19,7 +19,7 @@ export function FounderProfileSidebar() {
         <div className="relative h-14 w-14 shrink-0 overflow-hidden rounded-full bg-surface-secondary ring-2 ring-border">
           {!portraitFailed ? (
             <Image
-              src="/images/about/founder-portrait-personal-2.webp"
+              src="/images/about/founder-portrait-personal-4.webp"
               alt="Shedrack Nliam"
               fill
               priority
@@ -61,7 +61,7 @@ export function FounderProfileSidebar() {
         <div className="relative aspect-[4/5] overflow-hidden rounded-2xl bg-surface-secondary">
           {!portraitFailed ? (
             <Image
-              src="/images/about/founder-portrait-personal-2.webp"
+              src="/images/about/founder-portrait-personal-4.webp"
               alt="Shedrack Nliam, professionally known as Sheddy De Coder"
               fill
               priority
