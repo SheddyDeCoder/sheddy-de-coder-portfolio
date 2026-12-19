@@ -20,8 +20,22 @@ const BOOKING_METHODS: Record<(typeof OPTIONS)[number]["key"], BookingMethod> = 
   contactForm: "contact_form",
 };
 
-export function BookACallPanel({ location }: { location: string }) {
-  const availableOptions = OPTIONS.filter(({ key }) => BOOKING_LINKS[key]);
+interface BookACallPanelProps {
+  location: string;
+  showContactForm?: boolean;
+}
+
+export function BookACallPanel({
+  location,
+  showContactForm = true,
+}: BookACallPanelProps) {
+  const availableOptions = OPTIONS.filter(({ key }) => {
+    if (!BOOKING_LINKS[key]) return false;
+
+    if (key === "contactForm" && !showContactForm) return false;
+
+    return true;
+  });
 
   if (availableOptions.length === 0) {
     return (

@@ -4,21 +4,21 @@ export const INTRO_SEQUENCE = {
 } as const;
 
 export const OPENING_SCENE = {
-  eyebrow: "Technology Founder · Product Builder · Solutionist",
+  eyebrow: "Web Development · Digital Products · SEO · Business Automation",
 
-  heading: "I Decode Complex Ideas Into Meaningful Solutions",
+  heading: "I Build Websites, Digital Products and Technology Solutions for Businesses.",
 
   subheading:
-    "I help founders, executives, and businesses build useful digital products, strengthen their online presence, and automate repetitive work.",
+    "I work with founders, startups and established businesses to turn ideas into useful digital products, strengthen their online presence and solve business challenges through technology.",
 
   positioning:
-    "From websites and product development to SEO, digital visibility, and practical automation, I connect technology with real business goals.",
+    "My work spans website and web application development, product design, search engine optimization (SEO), AI search visibility and business workflow automation.",
 
   supportingMessage: "Decode → Simplify → Build → Grow",
 
   primaryCta: {
-    label: "Book a Call",
-    href: "https://calendly.com/sheddydecoder",
+    label: "Work With Me",
+    href: "/work-with-me",
   },
 
   secondaryCta: {
@@ -27,10 +27,9 @@ export const OPENING_SCENE = {
   },
 } as const;
 
-
 export const OPENING_SCENE_PORTRAIT = {
   src: "/images/hero/founder-portrait.webp",
-  alt: "Shedrack Nliam — Technology Founder, Product Designer and Solutionist",
+  alt: "Shedrack Nliam, Technology Founder and Digital Solutions Developer",
 } as const;
 
 export const QUICK_ACTIONS = [

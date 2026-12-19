@@ -15,21 +15,23 @@ export function ContactHero() {
       >
         {CONTACT_INTRO.heading}
       </motion.h1>
+
       <motion.p
         initial={{ opacity: 0, y: 12 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ duration: 0.5, delay: 0.1, ease: "easeOut" }}
-        className="mx-auto mt-4 max-w-xl font-body text-base text-text-secondary md:text-lg"
+        className="mx-auto mt-4 max-w-xl font-body text-base leading-relaxed text-text-secondary md:text-lg"
       >
         {CONTACT_INTRO.body}
       </motion.p>
+
       {CONTACT_EMAIL && (
         <motion.a
           initial={{ opacity: 0, y: 12 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.5, delay: 0.2, ease: "easeOut" }}
           href={`mailto:${CONTACT_EMAIL}`}
-          className="mt-6 inline-block font-body text-sm font-medium text-primary underline underline-offset-4"
+          className="mt-6 inline-block break-words font-body text-sm font-medium text-primary underline underline-offset-4"
         >
           {CONTACT_EMAIL}
         </motion.a>

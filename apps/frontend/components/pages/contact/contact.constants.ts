@@ -1,4 +1,4 @@
 export const CONTACT_INTRO = {
-  heading: "Let's Talk",
-  body: "Have a project, collaboration, partnership or opportunity in mind? Whether you're a founder, a brand, a startup, or a church — anywhere in the world — reach out. I read every message.",
+  heading: "Let's Build Something Meaningful",
+  body: "Have a business challenge, a project to build, or a digital presence you want to improve? I work with founders, businesses, brands and organisations to turn ideas into practical technology solutions. Tell me what you're working on, and let's explore how I can help.",
 } as const;

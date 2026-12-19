@@ -90,15 +90,11 @@ export function OpeningScene() {
               }}
               className="mt-8 flex flex-wrap items-center gap-3"
             >
-              <Button asChild size="lg">
-                <a
-                  href={OPENING_SCENE.primaryCta.href}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                >
-                  {OPENING_SCENE.primaryCta.label}
-                </a>
-              </Button>
+             <Button asChild size="lg">
+             <Link href={OPENING_SCENE.primaryCta.href}>
+            {OPENING_SCENE.primaryCta.label}
+            </Link>
+            </Button>
 
               <Button asChild variant="outline" size="lg">
                 <Link href={OPENING_SCENE.secondaryCta.href}>

@@ -1,10 +1,6 @@
-export type ProjectStatus = "Completed" | "In Progress" | "Planned";
+export type ProjectStatus = string;
 
-export type ProjectCategory =
-  | "Fintech"
-  | "SaaS / Platform"
-  | "Client Project"
-  | "Learning Archive";
+export type ProjectCategory = string;
 
 export interface Project {
   slug: string;

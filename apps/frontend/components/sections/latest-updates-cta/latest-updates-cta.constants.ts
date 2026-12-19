@@ -21,6 +21,7 @@ export const SOCIAL_LINKS: import("./latest-updates-cta.types").SocialLink[] = [
   { platform: "Facebook", url: "https://www.facebook.com/shedrack.nliam" },
   { platform: "TikTok", url: "https://www.tiktok.com/@sheddy_de_coder1" },
   { platform: "YouTube", url: "https://youtube.com/@sheddy_de_coder" },
+  { platform: "Instagram", url: "https://www.instagram.com/sheddy_de_builder?dmpr=eXhieTFucXRpbTNh" },
 ];
 
 

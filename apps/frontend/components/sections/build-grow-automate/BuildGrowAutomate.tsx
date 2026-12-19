@@ -1,4 +1,3 @@
-
 import Link from "next/link";
 import {
   ArrowUpRight,
@@ -11,19 +10,19 @@ const capabilities = [
   {
     title: "Build",
     description:
-      "Websites, digital products, and platforms that solve real problems.",
+      "Websites, web applications and digital products that establish your online presence, serve customers and turn ideas into useful digital experiences.",
     icon: Code2,
   },
   {
     title: "Grow",
     description:
-      "SEO and digital visibility that help businesses get discovered and trusted.",
+      "Search engine optimization (SEO), digital visibility and AI search visibility strategies that help people discover and trust your business online.",
     icon: Search,
   },
   {
     title: "Automate",
     description:
-      "Practical workflows that reduce manual work and improve efficiency.",
+      "Business process automation, workflow integration and intelligent systems that reduce repetitive tasks, streamline operations and save time.",
     icon: Workflow,
   },
 ] as const;
@@ -36,7 +35,7 @@ export function BuildGrowAutomate() {
     >
       <div className="mb-8 max-w-2xl">
         <p className="mb-3 text-xs font-semibold uppercase tracking-widest text-primary">
-          What I Do
+          What I Help You Do
         </p>
 
         <h2
@@ -47,8 +46,8 @@ export function BuildGrowAutomate() {
         </h2>
 
         <p className="mt-3 text-sm leading-7 text-text-secondary md:text-base">
-          Technology that helps you launch, get discovered,
-          and work smarter.
+          Practical technology and digital solutions to help you build,
+          strengthen your online presence and operate more efficiently.
         </p>
       </div>
 
@@ -64,6 +63,7 @@ export function BuildGrowAutomate() {
               <Icon
                 size={24}
                 strokeWidth={1.8}
+                aria-hidden="true"
                 className="mb-6 text-primary"
               />
 
@@ -81,10 +81,10 @@ export function BuildGrowAutomate() {
 
       <Link
         href="/work-with-me"
-        className="mt-7 inline-flex items-center gap-2 text-sm font-semibold text-primary hover:opacity-80"
+        className="mt-7 inline-flex items-center gap-2 text-sm font-semibold text-primary transition-opacity hover:opacity-80 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2"
       >
         Explore Services
-        <ArrowUpRight size={17} />
+        <ArrowUpRight size={17} aria-hidden="true" />
       </Link>
     </section>
   );
